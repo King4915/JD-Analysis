@@ -1,507 +1,2472 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>海底捞 · JD 研创台</title>
+
 <style>
-:root{--navy:#142235;--navy2:#20334a;--ink:#1d2938;--muted:#788494;--line:#e4e6e8;--paper:#f4f2ee;--white:#fff;--copper:#a77a53;--copper-bg:#f3ece4;--blue-bg:#edf1f5;--red:#8f5360;--shadow:0 8px 24px rgba(20,34,53,.055)}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}button,textarea,input,select{font:inherit}button{cursor:pointer}.top{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1160px)/2),28px)}.brand{display:flex;align-items:center;gap:12px}.mark{height:34px;width:34px;border:1px solid #c0a183;border-radius:9px;display:grid;place-items:center;color:#dec4a8;font-size:11px;letter-spacing:.5px}.brandname{font-size:14px;letter-spacing:.5px;font-weight:650}.brandline{font-size:10px;color:#aab4c0;margin-top:1px}.topright{font-size:11px;color:#d0d5dc;display:flex;gap:18px;align-items:center}.status{border:1px solid #536173;border-radius:20px;padding:5px 10px;color:#d7c3ac}.page{max-width:1160px;margin:auto;padding:37px 28px 50px}.intro{margin-bottom:25px}.kicker{font-size:10px;letter-spacing:2px;color:var(--copper);font-weight:700}.intro h1{font-size:28px;line-height:1.25;letter-spacing:-.5px;color:var(--navy);margin:7px 0}.intro p{font-size:13px;color:var(--muted);margin:0}.modebar{display:flex;gap:7px;border-bottom:1px solid #d8d8d6;margin-bottom:20px}.mode{border:0;background:transparent;color:#788392;padding:11px 16px 12px;font-size:13px;position:relative}.mode.active{font-weight:650;color:var(--navy)}.mode.active:after{content:"";position:absolute;bottom:-1px;left:14px;right:14px;height:2px;background:var(--copper)}.layout{display:grid;grid-template-columns:370px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow)}.inputpanel{padding:19px}.paneltitle{font-size:13px;color:var(--navy);font-weight:700;margin-bottom:4px}.hint{color:#929ba5;font-size:11px;margin:0 0 12px}.labelrow{display:flex;align-items:center;justify-content:space-between;margin:15px 0 7px}.label{font-size:11px;color:#536071;font-weight:650}.quiet{font-size:10px;color:#8d97a3}.textarea{width:100%;min-height:280px;resize:vertical;border:1px solid #dfe3e6;background:#fcfcfb;color:#384454;padding:12px 13px;border-radius:7px;outline:none;font-size:12px;line-height:1.75}.textarea:focus,.input:focus{border-color:#9b8063;box-shadow:0 0 0 3px #a77a5314}.textarea.short{min-height:185px}.input{border:1px solid #dfe3e6;border-radius:7px;padding:9px 10px;background:#fcfcfb;width:100%;font-size:12px;outline:none}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btnmain{width:100%;margin-top:14px;padding:11px 14px;border:0;background:var(--navy);color:#fff;border-radius:7px;font-size:12px;font-weight:650}.btnmain:hover{background:var(--navy2)}.btnmain .star{color:#d6b48f;margin-right:7px}.tiny{border:0;background:none;color:var(--copper);font-size:10px;padding:0}.micro{font-size:10px;color:#9aa1a9;margin:9px 0 0}.output{display:flex;flex-direction:column;gap:12px}.outhead{display:flex;align-items:flex-start;justify-content:space-between;padding:2px 2px 0}.outhead h2{font-size:16px;color:var(--navy);margin:0}.outhead p{font-size:10px;color:#929ba5;margin:3px 0 0}.toolrow{display:flex;gap:7px}.btnghost{border:1px solid #d9dde1;background:#fff;border-radius:6px;padding:7px 10px;color:#5e6b79;font-size:10px}.btnghost:hover{border-color:#b4a08a;color:var(--navy)}.block{padding:16px 17px}.blockhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.blocktitle{font-size:12px;font-weight:700;color:#2b3a4c}.sub{color:#939ca7;font-size:10px}.copy{border:1px solid #e2e4e5;color:#697585;background:#fff;border-radius:5px;padding:5px 8px;font-size:10px}.copy:hover{border-color:var(--copper);color:var(--copper)}.searchsets{display:grid;gap:8px}.searchset{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:10px;padding:10px 11px;border:1px solid #e8e8e6;border-radius:7px;background:#fdfdfc}.setlabel{font-size:10px;color:#7b8794}.settext{font-size:12px;color:#26384b;font-weight:550}.companylist{display:flex;flex-wrap:wrap;gap:7px}.company{border:1px solid #e3e2df;background:#faf9f7;color:#3f4e5f;border-radius:5px;padding:6px 9px;font-size:11px}.company:before{content:"";display:inline-block;height:5px;width:5px;border-radius:50%;background:var(--copper);vertical-align:middle;margin-right:7px}.searchline{display:flex;flex-wrap:wrap;gap:7px}.chip{background:var(--blue-bg);color:#344a61;border-radius:4px;padding:5px 8px;font-size:10px}.divider{height:1px;background:#eff0f0;margin:13px 0}.outputhint{background:#f6f3ef;border-left:2px solid var(--copper);padding:9px 11px;color:#74716d;font-size:10px;margin-top:10px}.empty{padding:58px 24px;text-align:center;color:#929ba5}.empty .emptyicon{height:42px;width:42px;margin:0 auto 12px;border:1px solid #ddd9d2;border-radius:50%;color:var(--copper);display:grid;place-items:center;font-size:17px}.empty strong{display:block;color:#455365;font-size:12px;font-weight:600}.empty p{font-size:10px;margin:5px 0}.draftpanel{padding:19px}.draftlabel{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.drafttitle{font-size:13px;font-weight:700;color:var(--navy)}.version{font-size:10px;color:#929ba5}.draftarea{width:100%;min-height:430px;resize:vertical;border:1px solid #e0e3e6;border-radius:7px;background:#fdfdfc;padding:16px;color:#344153;font-size:12px;line-height:1.9;outline:none}.draftarea:focus{border-color:#9b8063;box-shadow:0 0 0 3px #a77a5314}.iteration{margin-top:14px;border-top:1px solid #eceeed;padding-top:14px}.iteration label{display:block;color:#526071;font-size:11px;font-weight:650;margin-bottom:7px}.iterrow{display:flex;gap:8px}.iterrow textarea{min-height:64px;flex:1;resize:vertical;border:1px solid #dfe3e6;border-radius:7px;padding:9px 11px;font-size:11px;outline:none}.iterrow textarea:focus{border-color:#9b8063}.iterbtn{align-self:stretch;border:0;border-radius:7px;background:var(--navy);color:#fff;padding:0 15px;font-size:11px}.iterationhint{font-size:10px;color:#9aa1a9;margin:7px 0 0}.history{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}.historyitem{border:1px solid #e5e6e5;border-radius:4px;padding:4px 7px;font-size:9px;color:#727e8c;background:#fff}.historyitem.current{border-color:#c9b7a2;color:#765a3f;background:#fbf8f4}.pane{display:none}.pane.active{display:block}.toaster{position:fixed;bottom:20px;left:50%;transform:translate(-50%,12px);opacity:0;transition:.2s;background:var(--navy);color:#fff;border-radius:6px;padding:9px 13px;font-size:11px;pointer-events:none}.toaster.show{opacity:1;transform:translate(-50%,0)}.note{font-size:10px;color:#9a9fa5;text-align:center;margin-top:22px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.textarea{min-height:200px}.top{padding:0 20px}.page{padding:28px 20px}}@media(max-width:600px){.top{height:58px}.topright span:first-child{display:none}.page{padding:23px 14px}.intro h1{font-size:24px}.mode{padding:10px 11px}.inputpanel,.draftpanel{padding:15px}.searchset{grid-template-columns:78px 1fr;gap:7px}.searchset .copy{grid-column:2;justify-self:start}.toolrow{flex-direction:column}.outhead{gap:10px}.row{grid-template-columns:1fr}}
-
-/* Refined brand, type scale and spacing */
-:root{--navy:#17283b;--navy2:#263d53;--ink:#263444;--muted:#77818d;--line:#e5e1db;--paper:#f5f3ef;--white:#fff;--copper:#94704f;--copper-bg:#f2ece5;--blue-bg:#eef1f4;--red:#a6222a;--shadow:0 7px 22px rgba(27,39,53,.045)}
-body{font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.7;letter-spacing:.08px}
-.top{height:76px;background:#fff;color:var(--ink);padding:0 max(calc((100% - 1180px)/2),30px);border-bottom:1px solid #e8e4de}
-.brand{gap:12px}.hdl-logo{display:block;width:39px;height:39px;color:var(--red);flex:none}.branddivider{height:32px;width:1px;background:#e4e0da;margin:0 2px}.brandname{color:#9f2027;font-size:17px;font-weight:750;letter-spacing:1px}.brandline{color:#828992;font-size:10px;letter-spacing:1.2px;margin-top:2px}.topright{color:#697482;font-size:11px}.status{border-color:#ded6cc;color:#80694f;background:#faf8f4;letter-spacing:.3px}
-.page{max-width:1180px;padding:42px 30px 58px}.intro{margin-bottom:30px}.kicker{font-size:10px;letter-spacing:2.1px;color:#94704f}.intro h1{font-size:30px;line-height:1.35;letter-spacing:.2px;font-weight:650;color:#17283b;margin:8px 0 7px}.intro p{font-size:13px;line-height:1.8;color:#747f8b;letter-spacing:.1px}.modebar{gap:10px;margin-bottom:23px}.mode{font-size:13px;padding:12px 18px 14px;letter-spacing:.15px}.mode.active{font-weight:700}.layout{grid-template-columns:380px minmax(0,1fr);gap:20px}.panel{border-radius:10px;box-shadow:var(--shadow)}.inputpanel,.draftpanel{padding:22px}.paneltitle{font-size:14px;letter-spacing:.2px}.hint{font-size:11px;line-height:1.8;margin-bottom:15px}.labelrow{margin:17px 0 8px}.label{font-size:12px;letter-spacing:.1px}.textarea{font-size:12px;line-height:1.9;padding:14px 15px;border-color:#e1ded8;background:#fdfcfb}.textarea.short{min-height:170px}.input{font-size:12px;padding:10px 11px;background:#fdfcfb}.btnmain{padding:12px 15px;border-radius:6px;font-size:12px;letter-spacing:.25px}.micro{font-size:10px;line-height:1.7}.outhead h2{font-size:17px;letter-spacing:.15px;font-weight:650}.outhead p{font-size:11px;line-height:1.65}.block{padding:18px 20px}.blockhead{margin-bottom:12px}.blocktitle{font-size:12px;letter-spacing:.15px}.searchset{padding:12px 13px;grid-template-columns:106px 1fr auto}.setlabel,.sub{font-size:10px}.settext{font-size:12px;line-height:1.65;letter-spacing:.15px}.chip,.company{font-size:11px;padding:6px 10px}.outputhint{font-size:10px;line-height:1.7}.drafttitle{font-size:14px}.draftarea{font-size:12px;line-height:2;padding:17px 18px;background:#fdfcfb;border-color:#e1ded8}.iteration{margin-top:18px;padding-top:17px}.iteration label{font-size:12px}.iterrow textarea{font-size:11px;line-height:1.8;padding:11px 12px}.iterbtn{font-size:11px;letter-spacing:.1px}.note{font-size:10px;line-height:1.7;margin-top:25px}
-@media(max-width:900px){.top{padding:0 21px}.page{padding:30px 21px 46px}.layout{grid-template-columns:1fr}}
-@media(max-width:600px){.top{height:66px;padding:0 14px}.topright{font-size:10px}.brandname{font-size:15px}.hdl-logo{width:34px;height:34px}.page{padding:24px 14px 38px}.intro{margin-bottom:23px}.intro h1{font-size:25px}.mode{font-size:12px;padding:11px 12px 13px}.inputpanel,.draftpanel{padding:16px}.block{padding:15px}.searchset{grid-template-columns:82px 1fr}.searchset .copy{grid-column:2}.outhead h2{font-size:15px}}
-
-/* Sourcing requirements */
-.hidden{display:none!important}
-.target-fields{margin-top:16px;padding-top:1px;border-top:1px solid var(--line)}
-.target-fields .label{font-size:14px}.target-fields .input{font-size:14px;padding:11px 12px}
-.target-fields .quiet,.field-help{font-size:12px;color:#77818d}
-.field-help{line-height:1.7;margin:6px 0 0}
-#analysisResult:not(.hidden){display:flex;flex-direction:column;gap:12px}
-.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
-.scope-grid>div{min-width:0;padding:12px 14px;background:var(--blue-bg);border-radius:6px}
-.scope-grid dt{font-size:12px;color:#667482;margin-bottom:5px}
-.scope-grid dd{font-size:14px;font-weight:600;color:var(--navy);margin:0;overflow-wrap:anywhere}
-.scope-note{font-size:12px;color:#77818d;line-height:1.7;margin:10px 0 0}
-.settext,.company{overflow-wrap:anywhere;min-width:0}
-@media(max-width:600px){.scope-grid{grid-template-columns:1fr;gap:8px}.blockhead{gap:10px;flex-wrap:wrap}}
-
-/* Unified brand and product identity */
-.page{padding-top:36px}
-.brand-intro{margin-bottom:24px}
-.identity-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.brand-lockup{display:flex;align-items:center;gap:23px;min-width:0}
-.brand-signature{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.brand-signature .hdl-logo{width:44px;height:44px}
-.brand-signature .brandname{font-size:21px;line-height:1.3;letter-spacing:1px;font-weight:700}
-.brand-divider{height:43px;width:1px;background:#d8d3cc;flex-shrink:0}
-.product-identity h1{font-size:30px;line-height:1.25;font-weight:650;letter-spacing:.4px;margin:0;color:var(--navy)}
-.product-identity .product-caption{margin:5px 0 0;font-size:13px;line-height:1.5;color:#707c89;letter-spacing:1px}
-.identity-meta{display:flex;align-items:center;gap:14px;color:#707c89;font-size:12px;white-space:nowrap}
-.brand-intro .intro-description{margin:19px 0 0;font-size:14px;line-height:1.8;color:#6d7987}
-@media(max-width:900px){.page{padding-top:28px}.identity-row{gap:18px}.brand-lockup{gap:18px}}
-@media(max-width:600px){
-  .page{padding-top:24px}
-  .brand-intro{margin-bottom:20px}
-  .identity-row{gap:15px}
-  .brand-lockup{gap:14px}
-  .brand-signature{gap:7px}
-  .brand-signature .hdl-logo{width:35px;height:35px}
-  .brand-signature .brandname{font-size:17px;letter-spacing:.5px}
-  .brand-divider{height:37px}
-  .product-identity h1{font-size:25px}
-  .product-identity .product-caption{font-size:12px;letter-spacing:.5px;margin-top:4px}
-  .identity-meta{gap:10px;font-size:12px}
-  .identity-meta .status{padding:3px 8px}
-  .brand-intro .intro-description{font-size:14px;margin-top:14px;line-height:1.8}
+:root {
+  --primary: #b52a27;
+  --primary-dark: #93211f;
+  --primary-light: #fff0ed;
+  --background: #f6f5f3;
+  --card: #ffffff;
+  --text: #242321;
+  --muted: #817b74;
+  --line: #e9e5e0;
+  --green: #247558;
+  --green-light: #e8f5ee;
+  --warning: #a26a18;
+  --radius: 17px;
+  --shadow: 0 4px 18px rgba(40,32,25,.035);
 }
-/* Editorial redesign: a focused workspace with a confident Haidilao palette. */
-:root{
-  --navy:#172536;--navy2:#25394d;--ink:#243244;--muted:#738091;
-  --line:#e7e3dd;--paper:#f3f1ed;--white:#fff;--copper:#a17b58;
-  --copper-bg:#f5efe8;--red:#a5222a;--shadow:0 12px 34px rgba(29,38,49,.07)
+
+* {
+  box-sizing: border-box;
 }
-body{background:#f2f0ec;color:var(--ink);font-size:14px;line-height:1.65;letter-spacing:0}
-.page{max-width:1320px;padding:30px 34px 64px}
-.brand-intro{position:relative;overflow:hidden;margin:0 0 24px;padding:27px 32px 25px;border-radius:16px;background:linear-gradient(112deg,#162638 0%,#20334a 67%,#384052 100%);box-shadow:0 16px 36px rgba(22,38,56,.16)}
-.brand-intro:after{content:"";position:absolute;width:360px;height:360px;right:-105px;top:-215px;border:1px solid rgba(255,255,255,.11);border-radius:50%;box-shadow:0 0 0 38px rgba(255,255,255,.025),0 0 0 78px rgba(255,255,255,.02);pointer-events:none}
-.identity-row{position:relative;z-index:1;align-items:center}
-.brand-lockup{gap:18px}.brand-signature{gap:10px}.hdl-logo{width:38px;height:38px;color:#e5cdb2}
-.brandname{font-size:15px;color:#fff;letter-spacing:1.3px}.brand-divider{background:rgba(255,255,255,.23);height:38px;margin:0 3px}
-.product-identity h1{color:#fff;font-size:25px;font-weight:650;letter-spacing:.3px;line-height:1.25;margin:0}
-.product-caption{color:#c3ccd5;font-size:11px;letter-spacing:1px;margin:5px 0 0}
-.identity-meta{color:#bfc9d3;font-size:11px;gap:12px}.identity-meta .status{color:#e6d1ba;border-color:rgba(228,205,179,.35);background:rgba(255,255,255,.06);padding:5px 11px}
-.brand-intro .intro-description{position:relative;z-index:1;color:#d0d7df;font-size:13px;margin:17px 0 0;line-height:1.7}
-.modebar{display:inline-flex;gap:4px;margin:0 0 20px;padding:5px;border:1px solid #e4dfd7;border-radius:10px;background:#fff;box-shadow:0 3px 10px rgba(29,38,49,.035)}
-.mode{border-radius:7px;color:#707b88;padding:10px 17px;font-size:12px;transition:all .18s ease}
-.mode.active{color:#fff;background:var(--navy);font-weight:650;box-shadow:0 3px 8px rgba(23,37,54,.16)}
-.mode.active:after{display:none}.mode:not(.active):hover{background:#f7f5f2;color:var(--navy)}
-.layout{grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:20px;align-items:start}
-.panel{border:1px solid #e6e2dc;border-radius:12px;box-shadow:0 5px 20px rgba(29,38,49,.035)}
-.inputpanel,.draftpanel{padding:22px}
-.inputpanel{position:sticky;top:18px}
-.paneltitle,.drafttitle{font-size:15px;color:var(--navy);font-weight:700;letter-spacing:.1px}
-.hint{font-size:11px;color:#7e8995;line-height:1.7;margin:5px 0 17px}
-.labelrow{margin:17px 0 7px}.label{font-size:11px;color:#354457;font-weight:650}
-.quiet,.field-help,.micro,.iterationhint{font-size:10px;color:#8a949e}
-.textarea,.input,.draftarea,.iterrow textarea{border:1px solid #dedfdf;background:#fbfbfa;border-radius:8px;color:#29384a;transition:border-color .18s,box-shadow .18s,background .18s}
-.textarea{min-height:225px;padding:13px 14px;font-size:12px;line-height:1.8}
-.textarea.short{min-height:145px}.input{padding:10px 12px;font-size:12px}
-.textarea:focus,.input:focus,.draftarea:focus,.iterrow textarea:focus{border-color:#9d8064;box-shadow:0 0 0 3px rgba(161,123,88,.12);background:#fff}
-.field-help{margin:5px 0 0;line-height:1.55}
-.btnmain,.iterbtn{background:var(--navy);border-radius:8px;font-size:12px;transition:background .18s,transform .18s}
-.btnmain{padding:12px 14px;margin-top:17px}.btnmain:hover,.iterbtn:hover{background:#294158;transform:translateY(-1px)}
-.btnmain .star{color:#d9b999}
-.output{gap:12px}.outhead{align-items:center;padding:4px 2px 5px}
-.outhead h2{font-size:17px;letter-spacing:.1px}.outhead p{font-size:11px;margin-top:4px}
-.btnghost,.copy{background:#fff;border:1px solid #dedfdf;border-radius:7px;color:#526173;font-size:10px;padding:8px 11px;transition:all .16s}
-.btnghost:hover,.copy:hover{border-color:#b79c7d;color:#795d40;background:#fcfaf7}
-.empty{min-height:300px;padding:52px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(145deg,#fff,#faf9f7)}
-.empty .emptyicon{height:54px;width:54px;border:1px solid #e3d8ca;background:#f8f4ef;color:#94704f;font-size:22px;margin-bottom:15px}
-.empty strong{font-size:13px;color:#304156}.empty p{font-size:11px;line-height:1.7;max-width:340px}
-.block{padding:17px 19px}.blockhead{margin-bottom:12px;gap:12px}.blocktitle{font-size:12px;color:#2b3c50}
-.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.scope-grid>div{padding:12px 13px;border:1px solid #ece8e2;background:#faf9f7;border-radius:8px;min-width:0}
-.scope-grid dt{font-size:10px;color:#778391;margin-bottom:5px}.scope-grid dd{font-size:12px;color:#26384d;font-weight:650;margin:0;overflow-wrap:anywhere}
-.scope-note{font-size:10px;color:#818b95;margin:9px 1px 0}
-.searchline{gap:7px}.chip{background:#eef1f4;color:#354b63;border:1px solid #e5e9ed;border-radius:5px;padding:6px 9px;font-size:10px}
-.searchsets{gap:7px}.searchset{grid-template-columns:104px minmax(0,1fr) auto;gap:12px;padding:11px 12px;border:1px solid #e9e7e3;background:#fdfdfc;border-radius:8px}
-.setlabel{font-size:10px;color:#718091}.settext{font-size:11px;line-height:1.6;color:#293c52;overflow-wrap:anywhere}
-.companylist{gap:7px}.company{border:1px solid #e7e3dd;background:#faf9f7;color:#435266;border-radius:6px;padding:7px 10px;font-size:10px}.company:before{background:#9e7857}
-.outputhint{background:#f7f3ee;border-left:3px solid #aa8765;border-radius:0 6px 6px 0;padding:10px 12px;color:#6f6e6b;font-size:10px;line-height:1.65;margin-top:12px}
-.draftlabel{margin-bottom:12px}.version{background:#f5f1eb;border-radius:20px;color:#82694f;padding:4px 9px}
-.draftarea{min-height:440px;padding:17px;font-size:12px;line-height:1.9;background:#fcfcfb}
-.iteration{margin-top:16px;padding-top:16px}.iteration label{font-size:11px;color:#354457}
-.iterrow{align-items:stretch}.iterrow textarea{padding:11px 12px;font-size:11px;line-height:1.65}.iterbtn{padding:0 16px}
-.history{margin-top:12px}.historyitem{border-color:#e4e1db;background:#fff;border-radius:5px;padding:5px 8px;font-size:9px}
-.historyitem.current{border-color:#cdb9a2;color:#71583f;background:#faf6f1}
-.note{font-size:10px;color:#89919a;margin-top:24px}
-.toaster{border-radius:8px;padding:10px 15px;box-shadow:0 8px 22px rgba(23,37,54,.2)}
-.hidden{display:none!important}
-@media(max-width:980px){.page{padding:22px 22px 48px}.layout{grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr);gap:14px}.inputpanel,.draftpanel{padding:18px}.textarea{min-height:200px}}
-@media(max-width:760px){.page{padding:18px 15px 42px}.brand-intro{padding:21px 20px;border-radius:13px}.product-identity h1{font-size:21px}.brand-lockup{gap:12px}.identity-meta{gap:7px}.layout{grid-template-columns:1fr}.inputpanel{position:static}.textarea{min-height:180px}.textarea.short{min-height:125px}.draftarea{min-height:350px}.empty{min-height:235px}}
-@media(max-width:480px){.page{padding:13px 11px 34px}.brand-intro{padding:18px 16px;margin-bottom:16px}.hdl-logo{width:31px;height:31px}.brandname{font-size:13px}.brand-divider{height:32px}.product-identity h1{font-size:18px}.product-caption{font-size:9px}.identity-meta{font-size:9px}.identity-meta .status{padding:3px 7px}.brand-intro .intro-description{font-size:11px;margin-top:12px}.modebar{display:flex;width:100%;margin-bottom:14px}.mode{flex:1;padding:9px 6px;font-size:10px}.inputpanel,.draftpanel{padding:15px}.outhead{align-items:flex-start;flex-direction:column}.toolrow{flex-direction:row}.scope-grid{grid-template-columns:1fr}.searchset{grid-template-columns:1fr auto;gap:7px}.setlabel{grid-column:1/-1}.settext{font-size:10px}.searchset .copy{grid-column:2;grid-row:2;align-self:center}.iterrow{flex-direction:column}.iterbtn{padding:10px 12px}.block{padding:14px}}
-/* Keep the Haidilao signature in its classic red-on-white treatment. */
-.brand-signature{background:#fff;border-radius:8px;padding:6px 10px;gap:9px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.brand-signature .hdl-logo{color:#c51f2a}
-.brand-signature .brandname{color:#c51f2a;font-weight:750;letter-spacing:.8px}
-.companylist{display:grid;gap:9px}
-.city-companies{display:flex;gap:10px;align-items:baseline}.city-companies strong{flex:none;color:#26384d}.city-companies span{line-height:1.8}
-.no-evidence{border:1px dashed #d8d3cb;border-radius:8px;padding:14px;color:#7b838b;background:#faf9f7;font-size:10px;line-height:1.7}
-.extra-details{padding:14px 17px}.extra-details summary{cursor:pointer;color:#526173;font-size:11px;font-weight:650}
-.extra-details .searchline{margin-top:11px}
-/* Paired workspace switch */
-.modebar {
-  display: inline-grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: max-content;
-  max-width: 100%;
-  gap: 2px;
-  margin: 0 0 16px;
-  padding: 3px;
-  background: #e8e6e2;
-  border: 1px solid #dbd9d5;
-  border-radius: 24px;
-  box-shadow: none;
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
 }
-.modebar .mode {
-  display: inline-flex;
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: background .18s, border-color .18s;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  max-width: 1440px;
+  margin: auto;
+  padding: 18px 4%;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 5px 15px;
-  border: 0;
-  border-radius: 20px;
-  background: transparent;
-  color: #59616b;
-  font-family: inherit;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  font: italic bold 22px Georgia;
+}
+
+.brand-small {
+  border-left: 1px solid var(--line);
+  padding-left: 13px;
+  color: var(--muted);
   font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: .02em;
-  white-space: nowrap;
-  transition: background-color .15s, color .15s;
+  font-weight: 400;
 }
-.modebar .mode svg {
-  width: 15px; height: 15px; fill: none; stroke: currentColor;
-  stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+
+.container {
+  max-width: 1440px;
+  margin: auto;
+  padding: 30px 4% 60px;
 }
-.modebar .mode.active {
-  background: #fff;
-  color: #253348;
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -1.8px;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 32px;
+  margin: 25px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  padding: 12px 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(29,36,46,.12);
+  border-bottom: 3px solid transparent;
 }
-.modebar .mode.active svg { color: #a52f39; }
-.modebar .mode.active::after { display: none; }
-.modebar .mode:not(.active):hover { background: #efeeeb; color: #344253; }
-.modebar .mode:focus-visible { outline: 2px solid #566f8a; outline-offset: 1px; }
-@media (pointer: coarse) { .modebar .mode { min-height: 44px; } }
+
+.tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, .85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pad {
+  padding: 23px;
+}
+
+.card-header {
+  padding: 20px 23px;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.field {
+  margin-top: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+textarea, input, select {
+  width: 100%;
+  border: 1px solid #e4dfd9;
+  border-radius: 11px;
+  background: #fffefa;
+  padding: 12px 14px;
+  color: var(--text);
+  outline: none;
+  min-width: 0;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.8;
+  display: block;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(181,42,39,.06);
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: #aaa39b;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--text);
+  border-radius: 9px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f7f5f2;
+}
+
+.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.large {
+  padding: 13px 18px;
+  flex: 1;
+}
+
+.link {
+  background: transparent;
+  border: 0;
+  color: var(--primary);
+  padding: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.small {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.badge {
+  color: var(--green);
+  background: var(--green-light);
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 40px 22px;
+  text-align: center;
+  min-height: 390px;
+  gap: 10px;
+}
+
+.empty-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--primary-light);
+  border-radius: 18px;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.result-section {
+  padding: 19px 23px;
+  border-bottom: 1px solid var(--line);
+}
+
+.result-section:last-child {
+  border: 0;
+}
+
+.result-section h3 {
+  margin-bottom: 10px;
+}
+
+.result-section ul {
+  margin: 5px 0;
+  padding-left: 21px;
+}
+
+.result-section li {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: var(--primary-light);
+  color: #a12e28;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fact {
+  background: #f7f6f3;
+  border-radius: 10px;
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+
+.fact-title {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.fact-value {
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 4px;
+}
+
+.search-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 10px;
+}
+
+.search-text {
+  margin-top: 8px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.warning {
+  background: #fffbf2;
+}
+
+.warning h3 {
+  color: var(--warning);
+}
+
+.status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.editor {
+  min-height: 460px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.history button {
+  font-size: 12px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.toast {
+  position: fixed;
+  z-index: 100;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #292724;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 11px;
+  max-width: 90vw;
+  box-shadow: 0 8px 30px #0002;
+}
+
+dialog {
+  width: min(560px, 92vw);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgba(26,22,19,.4);
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 18px 0 10px;
+}
+
+.check input {
+  width: auto;
+  accent-color: var(--primary);
+}
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 22px 16px 40px;
+  }
+
+  .empty {
+    min-height: 240px;
+  }
+
+  .editor {
+    min-height: 340px;
+  }
+
+  .pad, .card-header, .result-section {
+    padding: 18px;
+  }
+
+  .brand-small {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .field-grid, .fact-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+
+  .logo {
+    width: 32px;
+    height: 32px;
+  }
+}
 </style>
 </head>
+
 <body>
-<main class="page">
-<header class="intro brand-intro">
-  <div class="identity-row">
-    <div class="brand-lockup">
-      <div class="brand-signature"><svg class="hdl-logo" viewBox="0 0 42 42" role="img" aria-label="海底捞标志"><circle cx="21" cy="21" r="18" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="8.6" y="27.4" font-family="Georgia,serif" font-size="18" font-style="italic" font-weight="700" fill="currentColor">Hi</text></svg><span class="brandname">海底捞</span></div>
-      <span class="brand-divider" aria-hidden="true"></span>
-      <div class="product-identity"><h1>JD 研创台</h1><p class="product-caption">岗位分析 · JD 生成</p></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="logo">Hi</span>
+      <span>海底捞</span>
+      <span class="brand-small">人才招聘</span>
+    </div>
+
+    <div class="actions">
+      <span class="badge" id="modeStatus">本地模式</span>
+      <button class="btn small" id="openSettings">设置</button>
     </div>
   </div>
-  <p class="intro-description">解析岗位需求，明确寻访方向；从业务想法出发，共创合适的 JD。</p>
 </header>
-<nav class="modebar" aria-label="选择工作模式"><button class="mode active" data-pane="analysis" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>JD 分析</button><button class="mode" data-pane="creation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H5v14h14v-7M11 14l1-4 6-6 3 3-6 6z"/></svg>JD 生成</button></nav>
-<section class="pane active" id="analysis"><div class="layout"><div class="panel inputpanel"><div class="paneltitle">输入岗位 JD</div><p class="hint">粘贴招聘需求，明确目标行业与期望 Base 地，形成可复制的寻访方案。</p><div class="labelrow"><label class="label" for="jd">JD 内容</label><button class="tiny" id="loadJD">填入示例</button></div><textarea class="textarea" id="jd" placeholder="在这里粘贴完整 JD，或至少提供岗位名称、职责和任职要求……"></textarea><div class="target-fields">
-<div class="labelrow"><label class="label" for="industry">目标行业</label><span class="quiet">选填 · 可填写多个</span></div>
-<input class="input" id="industry" placeholder="如：连锁餐饮、零售、酒店" aria-describedby="industryHelp">
-<p class="field-help" id="industryHelp">希望从哪些行业寻找人选？可补充优先顺序。</p>
-<div class="labelrow"><label class="label" for="baseLocation">期望人选 Base 地</label><span class="quiet">选填</span></div>
-<input class="input" id="baseLocation" placeholder="如：上海、杭州；上海优先" aria-describedby="baseHelp">
-<p class="field-help" id="baseHelp">填写期望人选的常驻城市或地区；不限可填写“全国”。</p>
-</div><button class="btnmain" id="analyze"><span class="star">✦</span>生成寻访方案</button><p class="micro">分析结果重点给招聘同事使用，不生成冗长岗位解读。</p></div>
-<div class="output"><div class="outhead"><div><h2>可复制的寻访方案</h2><p id="analysisTitle">粘贴 JD 后生成 · 结果可直接复制</p></div><div class="toolrow"><button class="btnghost" id="copyAll">复制全部</button></div></div><div id="analysisEmpty" class="panel empty"><div class="emptyicon">⌕</div><strong>这里会生成可直接使用的搜索内容</strong><p>明确目标行业、期望 Base 地与岗位关键词，快速对齐找人方向。</p></div><div id="analysisResult" class="hidden">
-<div class="panel block"><div class="blockhead"><span class="blocktitle">人才来源与 Base 要求</span><button class="copy" data-copy="targetScope">复制条件</button></div><dl class="scope-grid" id="targetScope"><div><dt>目标行业</dt><dd id="scopeIndustry">未限定</dd></div><div><dt>期望人选 Base 地</dt><dd id="scopeBase">待明确</dd></div></dl><p class="scope-note">Base 地为期望条件；人选当前所在地及到岗意愿需另行确认。</p></div>
-<div class="panel block"><div class="blockhead"><span class="blocktitle">可直接使用的寻访关键词</span><button class="copy" data-copy="roles">复制岗位词</button></div><div class="searchline" id="roles"></div><div class="divider"></div><div class="searchsets" id="searchsets"></div></div>
-<div class="panel block"><div class="blockhead"><span class="blocktitle">目标公司寻访优先级</span><button class="copy" data-copy="companies">复制公司名</button></div><div class="companylist" id="companies"></div></div>
-<details class="panel extra-details"><summary>展开补充筛选点</summary><div class="searchline" id="focus"></div></details></div></div></div></section>
-<section class="pane" id="creation"><div class="layout"><div class="panel inputpanel"><div class="paneltitle">先把业务想法写下来</div><p class="hint">不需要整理成标准 JD。写业务目标、团队现状、希望解决的问题，想到什么写什么。</p><div class="labelrow"><label class="label" for="notes">业务零散信息</label><button class="tiny" id="loadNotes">填入示例</button></div><textarea class="textarea short" id="notes" placeholder="例如：我们现在最需要解决什么问题？希望这个人来了之后做成什么？"></textarea><div class="labelrow"><label class="label" for="context">其他背景（选填）</label><span class="quiet">级别、团队、地点、汇报对象等</span></div><textarea class="textarea short" id="context" placeholder="可以继续补充，没有也可以先开始"></textarea><button class="btnmain" id="create"><span class="star">✦</span>生成岗位说明书初稿</button><p class="micro">初稿出来后可以编辑正文，也可以在下方告诉模型怎么改。</p></div>
-<div class="panel draftpanel"><div class="draftlabel"><span class="drafttitle">岗位说明书草稿</span><span class="version" id="versionLabel">尚未生成</span></div><textarea class="draftarea" id="draft" placeholder="生成的 JD 会出现在这里。你可以直接编辑，或用下方输入框继续提出修改意见。"></textarea><div class="iteration"><label for="feedback">还想怎么调整？继续补充你的想法</label><div class="iterrow"><textarea id="feedback" placeholder="例如：职责少写一些，突出从0到1搭建；任职要求不要卡学历，增加餐饮一线经验"></textarea><button class="iterbtn" id="refine">按意见继续修改</button></div><p class="iterationhint">每轮修改后形成一个新版本；业务可以反复补充，满意后复制发布。</p><div class="history" id="history"><span class="historyitem current">等待第一版</span></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btnghost" id="copyDraft">复制 JD 正文</button></div></div></div></div></section>
-<p class="note">无需登录即可使用。AI 分析、岗位输入和 JD 版本保存在 Supabase。</p></main><div class="toaster" id="toast"></div>
-<script>
-const $ = id => document.getElementById(id);
-const SUPABASE_FUNCTION_URL = "https://dttouaioormlqmibfyuh.supabase.co/functions/v1/jd-api";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mTgqt1VwlASfQN4Z6N-2Eg_dJu2FIu1";
-let versions = [];
-let analysisSnapshot = null;
-let analysisWorkspaceId = "";
-let creationWorkspaceId = "";
-let draftDirty = false;
 
-const exampleJD = "岗位：高级会员运营负责人\n岗位职责：负责会员体系及用户生命周期运营，提升会员活跃、复购与留存；制定会员分层运营策略，协同产品、品牌和门店团队推进落地；搭建会员运营指标体系并持续优化。\n任职要求：5年以上会员运营或用户运营经验；熟悉会员分层、权益设计、私域运营及数据分析；有高端餐饮、零售、酒店或消费品牌经验优先。";
-const exampleNotes = "我们希望找一个能把会员运营从活动执行升级到长期经营的人。现在会员规模不小，但复购和活跃还有提升空间。这个人要能带团队，也要能和产品、品牌、门店一起把策略落地。最好做过高端餐饮或相近消费行业，既懂数据，也愿意深入业务一线。";
+<main class="container">
+
+  <h1>JD 研创台</h1>
+
+  <p class="subtitle">
+    解析岗位需求，明确人才寻访方向，生成可编辑的岗位说明书。
+  </p>
+
+  <nav class="tabs">
+    <button class="tab active" data-page="analysis">
+      JD 分析
+    </button>
+    <button class="tab" data-page="creation">
+      JD 生成
+    </button>
+  </nav>
+
+  <!-- JD 分析 -->
+
+  <section id="analysis" class="layout">
+
+    <div class="card pad">
+
+      <div class="row">
+        <h2>岗位需求</h2>
+        <button class="link" id="loadJD">填入示例</button>
+      </div>
+
+      <p class="muted" style="margin-top:6px">
+        输入岗位 JD，提取人才画像和寻访条件。
+      </p>
+
+      <div class="field">
+        <div class="row">
+          <label for="jd">JD 原文</label>
+          <span class="muted" id="count">0 字符</span>
+        </div>
+
+        <textarea
+          id="jd"
+          rows="13"
+          maxlength="30000"
+          placeholder="请粘贴岗位名称、岗位职责、任职要求……"
+        ></textarea>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="industry">目标行业</label>
+          <input
+            id="industry"
+            placeholder="连锁餐饮、零售、酒店"
+          >
+        </div>
+
+        <div class="field">
+          <label for="base">期望人选 Base 地</label>
+          <input id="base" placeholder="上海、杭州">
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:22px">
+        <button class="btn primary large" id="analyze">
+          生成寻访方案
+        </button>
+
+        <button class="btn large" id="aiAnalyze">
+          AI 深度分析
+        </button>
+      </div>
+
+      <div class="status" id="analysisStatus">
+        本地分析可离线使用
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <div class="card-header row">
+        <div>
+          <h2>寻访方案</h2>
+          <p class="muted" id="analysisTitle">
+            人才画像 · 搜索策略 · 筛选建议
+          </p>
+        </div>
+
+        <div class="actions" id="resultTools" hidden>
+          <button class="btn small" id="copyAll">复制全部</button>
+          <button class="btn small" id="exportAnalysis">导出</button>
+          <button class="btn small" id="toDraft">转为 JD</button>
+        </div>
+      </div>
+
+      <div class="empty" id="analysisEmpty">
+        <div class="empty-icon">⌕</div>
+        <h3>输入 JD，开始分析</h3>
+        <p class="muted">
+          自动整理岗位条件和可复制的搜索组合
+        </p>
+        <button class="link" id="tryExample">试跑示例</button>
+      </div>
+
+      <div id="result"></div>
+
+    </div>
+
+  </section>
+
+  <!-- JD 生成 -->
+
+  <section id="creation" class="layout" hidden>
+
+    <div class="card pad">
+      <div class="row">
+        <h2>业务需求</h2>
+        <button class="link" id="loadNotes">填入示例</button>
+      </div>
+
+      <p class="muted" style="margin-top:6px">
+        可以直接输入业务方的零散想法。
+      </p>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="jobTitle">岗位名称</label>
+          <input id="jobTitle" placeholder="会员运营负责人">
+        </div>
+
+        <div class="field">
+          <label for="city">工作地点</label>
+          <input id="city" placeholder="上海">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">业务想法</label>
+        <textarea
+          id="notes"
+          rows="11"
+          maxlength="20000"
+          placeholder="希望这个人解决什么问题？需要具备什么经验？入职后要做成什么？"
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <label for="context">其他背景</label>
+        <textarea
+          id="context"
+          rows="4"
+          placeholder="团队规模、岗位级别、汇报对象等"
+        ></textarea>
+      </div>
+
+      <div class="actions" style="margin-top:20px">
+        <button class="btn primary large" id="create">
+          生成 JD 初稿
+        </button>
+
+        <button class="btn large" id="aiCreate">
+          AI 生成
+        </button>
+      </div>
+
+      <div class="status" id="creationStatus"></div>
+    </div>
+
+    <div class="card">
+
+      <div class="card-header row">
+        <div>
+          <h2>岗位说明书</h2>
+          <p class="muted" id="versionLabel">尚未生成</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn small" id="copyDraft">复制正文</button>
+          <button class="btn small" id="exportDraft">导出文本</button>
+        </div>
+      </div>
+
+      <div class="pad">
+        <textarea
+          id="draft"
+          class="editor"
+          maxlength="40000"
+          placeholder="生成的 JD 将显示在这里，也可以直接粘贴已有初稿进行编辑。"
+        ></textarea>
+
+        <div id="quality" class="status"></div>
+
+        <div class="row" style="margin-top:18px">
+          <h3>版本管理</h3>
+          <button class="btn small" id="saveVersion">
+            保存当前版本
+          </button>
+        </div>
+
+        <div id="history" class="history"></div>
+
+        <div class="field">
+          <label for="feedback">修改意见</label>
+          <textarea
+            id="feedback"
+            rows="3"
+            placeholder="例如：去掉学历要求；把工作地点改为深圳；增加职责：建立会员复盘机制"
+          ></textarea>
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <button class="btn primary" id="refine">
+            应用修改
+          </button>
+          <button class="btn" id="aiRefine">
+            AI 智能改写
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <span class="muted" id="saveStatus">
+      自动保存至当前浏览器
+    </span>
+
+    <div class="actions">
+      <button class="link" id="exportBackup">导出备份</button>
+      <button class="link" id="importBackup">导入备份</button>
+      <input type="file" id="backupFile" accept=".json" hidden>
+      <button class="btn small" id="cancel" hidden>
+        取消 AI 请求
+      </button>
+    </div>
+  </footer>
+
+</main>
+
+<dialog id="settings">
+  <div class="row">
+    <h2>工作台设置</h2>
+    <button class="btn small" id="closeSettings">关闭</button>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" id="enableAI">
+    启用原有 Supabase AI 服务
+  </label>
+
+  <p class="muted">
+    点击 AI 功能时，相关岗位信息会发送到原有服务，
+    并可能由该服务保存。其他操作在浏览器本地完成。
+  </p>
+
+  <div class="field">
+    <label for="workspaceId">旧版工作区 ID</label>
+    <input id="workspaceId" placeholder="可选">
+  </div>
+
+  <button
+    class="btn"
+    id="loadWorkspace"
+    style="margin-top:12px"
+  >
+    恢复旧版云端草稿
+  </button>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+
+/* =========================
+   基础配置
+========================= */
+
+const API_URL =
+  "https://dttouaioormlqmibfyuh.supabase.co/functions/v1/jd-api";
+
+const API_KEY =
+  "sb_publishable_mTgqt1VwlASfQN4Z6N-2Eg_dJu2FIu1";
+
+const STORAGE_KEY = "hdl_jd_studio_v3";
+
+const $ = id => document.getElementById(id);
+
+const fields = [
+  "jd", "industry", "base",
+  "jobTitle", "city", "notes",
+  "context", "draft", "feedback"
+];
+
+let versions = [];
+let report = null;
+let workspace = "";
+let controller = null;
+let saveTimer;
+let toastTimer;
+
+const exampleJD = `岗位名称：高级会员运营负责人
+工作地点：上海
+
+岗位职责：
+1. 负责会员体系及用户生命周期运营，提升会员活跃、复购和留存。
+2. 制定会员分层运营策略和权益体系。
+3. 协同产品、品牌、门店团队推进会员策略落地。
+4. 搭建会员运营指标体系，持续复盘和优化。
+
+任职要求：
+1. 5年以上会员运营或用户运营经验。
+2. 熟悉会员分层、权益设计、私域运营和数据分析。
+3. 具备跨部门项目管理能力。
+4. 有高端餐饮、零售、酒店或消费品牌经验优先。`;
+
+const exampleNotes = `我们希望提升会员复购和活跃。
+负责搭建会员分层和权益体系。
+带领团队推动会员运营策略在门店落地。
+建立会员指标体系和定期复盘机制。
+熟悉用户生命周期运营和数据分析。
+具备跨部门项目管理经验。
+最好有连锁餐饮、零售或酒店行业经验。`;
+
+/* =========================
+   公共函数
+========================= */
 
 function toast(message) {
-  const node = $("toast");
-  node.textContent = message;
-  node.classList.add("show");
-  setTimeout(() => node.classList.remove("show"), 2200);
+  clearTimeout(toastTimer);
+
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+
+  toastTimer = setTimeout(() => {
+    $("toast").hidden = true;
+  }, 3200);
 }
-function configured() {
-  return !SUPABASE_FUNCTION_URL.includes("YOUR_PROJECT_REF") &&
-    !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_YOUR");
+
+function unique(items) {
+  return [...new Set(
+    items.map(item => String(item || "").trim()).filter(Boolean)
+  )];
 }
-async function invoke(action, payload = {}) {
-  if (!configured()) throw new Error("请先在页面代码顶部填写 Supabase 项目地址和 Publishable key");
-  const headers = {
-    "Content-Type": "application/json",
-    "apikey": SUPABASE_PUBLISHABLE_KEY
-  };
-  const response = await fetch(SUPABASE_FUNCTION_URL, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(Object.assign({ action }, payload))
-  });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(result.error || "服务请求失败，请稍后重试");
-  }
-  return result;
+
+function splitValues(value) {
+  return unique(value.split(/[、，,；;\n]/));
 }
-function copy(value) {
-  if (!value) { toast("暂无可复制内容"); return; }
-  if (!navigator.clipboard) { toast("当前环境无法自动复制，请手动选择内容"); return; }
-  navigator.clipboard.writeText(value)
-    .then(() => toast("已复制，可粘贴使用"))
-    .catch(() => toast("复制失败，请手动选择内容"));
+
+function element(tag, content = "", className = "") {
+  const node = document.createElement(tag);
+
+  node.textContent = content;
+  node.className = className;
+
+  return node;
 }
-function renderTags(id, items, className) {
-  const parent = $(id);
-  parent.replaceChildren();
-  (items || []).forEach(value => {
-    const tag = document.createElement("span");
-    tag.className = className;
-    tag.textContent = value;
-    parent.appendChild(tag);
-  });
+
+function makeButton(label, handler) {
+  const button = element("button", label, "btn small");
+  button.onclick = handler;
+  return button;
 }
-function groupCompanyNames(items) {
-  const groups = new Map();
-  const tiers = ["优先寻访", "同业拓展", "跨业补充"];
-  for (const tier of [...tiers, "待分层"]) {
-    for (const item of items) {
-      const city = item?.city?.trim();
-      const name = item?.company?.trim();
-      const level = tiers.includes(item?.relationship) ? item.relationship : "待分层";
-      if (!city || !name || level !== tier) continue;
-      const label = city + " · " + level;
-      if (!groups.has(label)) groups.set(label, new Set());
-      groups.get(label).add(name);
-    }
-  }
-  return groups;
-}
-function renderCompanyNames(groups) {
-  const parent = $("companies");
-  parent.replaceChildren();
-  for (const [city, names] of groups) {
-    const row = document.createElement("div");
-    row.className = "city-companies";
-    const label = document.createElement("strong");
-    label.textContent = city;
-    const list = document.createElement("span");
-    list.textContent = [...names].join("、");
-    row.append(label, list);
-    parent.appendChild(row);
-  }
-  if (!groups.size) parent.textContent = "暂无可确认的公司";
-}
-function scopeText() {
-  return "目标行业：" + analysisSnapshot.industry + "\n期望人选 Base 地：" + analysisSnapshot.base;
-}
-function renderAnalysis(data, workspaceId) {
-  analysisWorkspaceId = workspaceId || "";
-  if (analysisWorkspaceId) localStorage.setItem("jd_analysis_workspace_id", analysisWorkspaceId);
-  const result = data || {};
-  const industry = (result.industry_targets || []).join("、") || "未限定（可补充目标行业）";
-  const base = (result.base_targets || []).join("、") || "待明确（可补充期望城市）";
-  const searchSets = (result.search_combinations || []).map(item => [item.label, item.text]);
-  const companyGroups = groupCompanyNames(result.company_evidence || []);
-  analysisSnapshot = {
-    industry,
-    base,
-    roles: result.position_keywords || [],
-    searchSets,
-    companies: [...new Set([...companyGroups.values()].flatMap(names => [...names]))],
-    companyGroups,
-    focus: result.screening_points || []
-  };
-  $("analysisTitle").textContent = (result.title || "岗位") + " · 已生成并保存";
-  $("scopeIndustry").textContent = industry;
-  $("scopeBase").textContent = base;
-  renderTags("roles", analysisSnapshot.roles, "chip");
-  renderTags("focus", analysisSnapshot.focus, "chip");
-  renderCompanyNames(companyGroups);
-  $("searchsets").replaceChildren();
-  searchSets.forEach(pair => {
-    const row = document.createElement("div");
-    row.className = "searchset";
-    const label = document.createElement("span");
-    label.className = "setlabel";
-    label.textContent = pair[0];
-    const value = document.createElement("span");
-    value.className = "settext";
-    value.textContent = pair[1];
-    const button = document.createElement("button");
-    button.className = "copy";
-    button.textContent = "复制";
-    button.onclick = () => copy(pair[1]);
-    row.append(label, value, button);
-    $("searchsets").appendChild(row);
-  });
-  $("analysisEmpty").classList.add("hidden");
-  $("analysisResult").classList.remove("hidden");
-}
-function renderHistory() {
-  const parent = $("history");
-  parent.replaceChildren();
-  if (!versions.length) {
-    const empty = document.createElement("span");
-    empty.className = "historyitem current";
-    empty.textContent = "等待第一版";
-    parent.appendChild(empty);
+
+async function copy(value) {
+  if (!value) {
+    toast("暂无可复制内容");
     return;
   }
-  versions.forEach((version, index) => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = "historyitem" + (index === versions.length - 1 ? " current" : "");
-    item.textContent = "V" + version.version_no + " " + version.version_label;
-    item.title = version.created_at || "";
-    item.onclick = () => {
-      $("draft").value = version.jd_text;
-      $("versionLabel").textContent = "V" + version.version_no + " · " + version.version_label;
-      draftDirty = false;
-      toast("已打开该版本");
-    };
-    parent.appendChild(item);
-  });
-}
-function setCurrentVersion(version) {
-  if (!version) return;
-  versions.push(version);
-  $("draft").value = version.jd_text;
-  $("versionLabel").textContent = "V" + version.version_no + " · " + version.version_label;
-  draftDirty = false;
-  renderHistory();
-}
-async function loadCurrentWorkspace() {
-  creationWorkspaceId = localStorage.getItem("jd_creation_workspace_id") || "";
-  if (!creationWorkspaceId) return;
+
   try {
-    const data = await invoke("load_workspace", { workspace_id: creationWorkspaceId });
-    if (!data.workspace || !data.versions || !data.versions.length) return;
-    versions = data.versions;
-    const latest = versions[versions.length - 1];
-    $("draft").value = latest.jd_text;
-    $("versionLabel").textContent = "V" + latest.version_no + " · " + latest.version_label;
-    if (!$("notes").value) $("notes").value = data.workspace.business_notes || "";
-    if (!$("context").value) $("context").value = data.workspace.business_context || "";
-    renderHistory();
-  } catch (error) {
-    localStorage.removeItem("jd_creation_workspace_id");
-    creationWorkspaceId = "";
+    await navigator.clipboard.writeText(value);
+    toast("已复制");
+  } catch {
+    const temp = element("textarea");
+
+    temp.value = value;
+    temp.style.position = "fixed";
+    temp.style.left = "-9999px";
+
+    document.body.append(temp);
+    temp.select();
+
+    try {
+      const success = document.execCommand("copy");
+      toast(success ? "已复制" : "请手动选择复制");
+    } catch {
+      toast("请手动选择复制");
+    } finally {
+      temp.remove();
+    }
   }
 }
-async function withBusy(buttonId, busyLabel, work) {
-  const button = $(buttonId);
-  const original = button.innerHTML;
-  button.disabled = true;
-  button.textContent = busyLabel;
-  try { await work(); }
-  catch (error) { toast(error.message || "操作失败"); }
-  finally { button.disabled = false; button.innerHTML = original; }
+
+function download(content, fileName, type = "text/plain") {
+  if (!content) {
+    toast("暂无可导出内容");
+    return;
+  }
+
+  const blob = new Blob(
+    [content],
+    { type: type + ";charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = element("a");
+
+  link.href = url;
+  link.download = fileName;
+
+  document.body.append(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 15000);
 }
 
-document.querySelectorAll(".mode").forEach(button => {
-  button.onclick = () => {
-    document.querySelectorAll(".mode").forEach(item => { item.classList.toggle("active", item === button); item.setAttribute("aria-pressed", String(item === button)); });
-    document.querySelectorAll(".pane").forEach(pane => pane.classList.toggle("active", pane.id === button.dataset.pane));
-  };
-});
-$("loadJD").onclick = () => { $("jd").value = exampleJD; $("jd").dispatchEvent(new Event("input")); toast("已填入示例 JD"); };
-$("loadNotes").onclick = () => {
-  $("notes").value = exampleNotes;
-  $("context").value = "岗位级别：资深经理或总监；团队约 6 人；地点：上海；核心目标：提升会员复购与活跃。";
-  toast("已填入业务信息示例");
-};
+function switchPage(page) {
+  $("analysis").hidden = page !== "analysis";
+  $("creation").hidden = page !== "creation";
 
-$("analyze").onclick = () => withBusy("analyze", "正在分析…", async () => {
-  const jd = $("jd").value.trim();
-  if (!jd) throw new Error("请先粘贴一份 JD");
-  const data = await invoke("analyze", {
-    jd,
-    industry: $("industry").value.trim(),
-    base: $("baseLocation").value.trim()
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle(
+      "active",
+      tab.dataset.page === page
+    );
   });
-  renderAnalysis(data.result, data.workspace_id);
-  toast("寻访方案已生成并保存");
-});
-document.querySelectorAll("[data-copy]").forEach(button => {
-  button.onclick = () => {
-    if (!analysisSnapshot) { toast("请先生成寻访方案"); return; }
-    const id = button.dataset.copy;
-    if (id === "targetScope") return copy(scopeText());
-    const values = analysisSnapshot[id] || [];
-    copy(values.join(id === "companies" ? "\n" : "、"));
-  };
-});
-$("copyAll").onclick = () => {
-  if (!analysisSnapshot) { toast("请先生成寻访方案"); return; }
-  const result = analysisSnapshot;
-  copy([
-    scopeText(),
-    "职位关键词：" + result.roles.join("、"),
-    "搜索组合：\n" + result.searchSets.map(pair => pair[0] + "：" + pair[1]).join("\n"),
-    "目标公司寻访优先级：" + ([...result.companyGroups].map(([city, names]) => city + "：" + [...names].join("、")).join("\n") || "暂无可确认的公司"),
-    "筛选重点：" + result.focus.join("、"),
-    "Base 核实：确认人选当前所在地及在期望 Base 地工作的意愿。"
-  ].join("\n\n"));
-};
-["jd", "industry", "baseLocation"].forEach(id => $(id).addEventListener("input", () => {
-  if (analysisSnapshot) $("analysisTitle").textContent = "输入已调整，请重新生成以更新寻访方案";
-}));
+}
 
-$("create").onclick = () => withBusy("create", "正在创作…", async () => {
-  const notes = $("notes").value.trim();
-  const context = $("context").value.trim();
-  if (!notes) throw new Error("先写下业务想法，再生成 JD 初稿");
-  const data = await invoke("create_draft", { notes, context });
-  creationWorkspaceId = data.workspace_id;
-  localStorage.setItem("jd_creation_workspace_id", creationWorkspaceId);
-  versions = [];
-  setCurrentVersion(data.version);
-  toast("JD 初稿已生成并保存");
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.onclick = () => switchPage(tab.dataset.page);
 });
-$("refine").onclick = () => withBusy("refine", "正在修改…", async () => {
-  const feedback = $("feedback").value.trim();
-  const current = $("draft").value.trim();
-  if (!creationWorkspaceId || !current) throw new Error("请先生成一版 JD");
-  if (!feedback) throw new Error("请先写下希望调整的内容");
-  const data = await invoke("refine_draft", {
-    workspace_id: creationWorkspaceId,
-    current_text: current,
-    feedback,
-    notes: $("notes").value.trim(),
-    context: $("context").value.trim()
-  });
-  setCurrentVersion(data.version);
-  $("feedback").value = "";
-  toast("修改稿已生成，新版本已保存");
-});
-$("draft").addEventListener("input", () => { draftDirty = true; });
-$("draft").addEventListener("blur", async () => {
-  if (!draftDirty || !creationWorkspaceId || !$("draft").value.trim()) return;
-  draftDirty = false;
+
+/* =========================
+   自动保存
+========================= */
+
+function collectState() {
+  return {
+    inputs: Object.fromEntries(
+      fields.map(id => [id, $(id).value])
+    ),
+    versions,
+    report,
+    workspace,
+    ai: $("enableAI").checked
+  };
+}
+
+function save() {
   try {
-    const data = await invoke("save_manual_draft", {
-      workspace_id: creationWorkspaceId,
-      jd_text: $("draft").value.trim(),
-      notes: $("notes").value.trim(),
-      context: $("context").value.trim()
-    });
-    if (data.version && !data.unchanged) setCurrentVersion(data.version);
-    else toast("手工修改已保存");
-  } catch (error) { draftDirty = true; toast(error.message || "保存失败"); }
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(collectState())
+    );
+
+    $("saveStatus").textContent = "已自动保存至当前浏览器";
+  } catch {
+    $("saveStatus").textContent = "本地保存失败，请导出备份";
+  }
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 300);
+}
+
+function restore(data, importing = false) {
+  if (!data || typeof data !== "object") return;
+
+  for (const id of fields) {
+    const value = data.inputs?.[id];
+
+    $(id).value = typeof value === "string"
+      ? value.slice(0, 40000)
+      : "";
+  }
+
+  versions = Array.isArray(data.versions)
+    ? data.versions.filter(v =>
+        typeof v?.text === "string" &&
+        Number.isSafeInteger(v.no)
+      ).slice(-40)
+    : [];
+
+  workspace = importing
+    ? ""
+    : typeof data.workspace === "string"
+      ? data.workspace
+      : "";
+
+  if (!importing) {
+    $("enableAI").checked = data.ai === true;
+  }
+
+  report = null;
+
+  $("result").replaceChildren();
+  $("analysisEmpty").hidden = false;
+  $("resultTools").hidden = true;
+
+  if (typeof data.report?.source === "string") {
+    const previous = data.report;
+
+    report = analyzeText(
+      previous.source,
+      String(previous.industry || ""),
+      String(previous.base || "")
+    );
+
+    if (previous.cloud) {
+      mergeAI(report, previous.cloud);
+    }
+
+    renderReport();
+  }
+
+  updateCount();
+  renderHistory();
+  checkDraft();
+  updateMode();
+}
+
+function updateCount() {
+  $("count").textContent =
+    $("jd").value.length.toLocaleString() + " 字符";
+}
+
+fields.forEach(id => {
+  $(id).addEventListener("input", () => {
+    scheduleSave();
+
+    if (id === "jd") updateCount();
+
+    if (["jd","industry","base"].includes(id) && report) {
+      $("analysisTitle").textContent =
+        "输入已调整，请重新生成寻访方案";
+    }
+
+    if (id === "draft") {
+      $("versionLabel").textContent = "正在编辑";
+      checkDraft();
+    }
+  });
 });
-$("copyDraft").onclick = () => copy($("draft").value.trim());
 
-loadCurrentWorkspace();
+window.addEventListener("pagehide", save);
 
-</script></body></html>
+/* =========================
+   岗位知识词库
+========================= */
+
+const roleLibrary = [
+  {
+    match: /会员运营|会员增长|CRM/i,
+    roles: [
+      "会员运营", "用户运营", "CRM运营",
+      "会员增长", "用户增长", "忠诚度运营"
+    ]
+  },
+  {
+    match: /门店运营|区域运营|店长|连锁运营/,
+    roles: [
+      "区域经理", "营运经理", "门店运营",
+      "运营督导", "区域运营", "店长"
+    ]
+  },
+  {
+    match: /招聘|人才寻访|招聘经理/,
+    roles: [
+      "招聘经理", "招聘专家", "招聘负责人",
+      "人才寻访", "人才获取", "TA"
+    ]
+  },
+  {
+    match: /供应链|采购|仓储|物流/,
+    roles: [
+      "供应链管理", "采购经理", "供应链运营",
+      "供应商管理", "仓配管理"
+    ]
+  },
+  {
+    match: /食品安全|品控|质量管理/,
+    roles: [
+      "食品安全", "质量管理", "餐饮品控",
+      "质量体系", "食品质量"
+    ]
+  },
+  {
+    match: /数据分析|商业分析|经营分析/,
+    roles: [
+      "数据分析师", "商业分析", "经营分析",
+      "业务分析", "BI分析"
+    ]
+  },
+  {
+    match: /品牌|市场营销|品牌营销/,
+    roles: [
+      "品牌经理", "品牌营销", "整合营销",
+      "市场营销", "品牌策略"
+    ]
+  },
+  {
+    match: /人力资源|HRBP|组织发展/i,
+    roles: [
+      "HRBP", "人力资源经理",
+      "组织发展", "人才发展", "人力资源业务伙伴"
+    ]
+  },
+  {
+    match: /产品经理|产品负责人/,
+    roles: [
+      "产品经理", "高级产品经理",
+      "产品负责人", "产品专家"
+    ]
+  },
+  {
+    match: /选址|拓展|开发经理/,
+    roles: [
+      "选址开发", "门店拓展",
+      "开发经理", "商圈分析"
+    ]
+  }
+];
+
+const skillLibrary = [
+  "会员运营", "用户运营", "用户增长", "会员增长",
+  "用户生命周期", "会员体系", "会员分层",
+  "权益设计", "私域运营", "复购", "留存",
+  "数据分析", "指标体系", "CRM", "CDP",
+  "跨部门协作", "项目管理", "团队管理",
+  "门店运营", "连锁运营", "区域管理",
+  "食品安全", "质量管理", "供应链",
+  "采购管理", "成本控制", "供应商管理",
+  "库存管理", "仓储管理", "物流管理",
+  "组织发展", "人才盘点", "招聘管理",
+  "绩效管理", "培训体系", "薪酬管理",
+  "品牌营销", "整合营销", "内容运营",
+  "直播运营", "抖音", "小红书",
+  "产品设计", "需求分析", "数字化",
+  "商业分析", "经营分析", "财务分析",
+  "SQL", "Python", "Excel", "Power BI",
+  "Tableau", "Java", "ERP", "SAP"
+];
+
+/* =========================
+   JD 解析引擎
+========================= */
+
+function parseJD(text) {
+  const data = {
+    title: "",
+    city: "",
+    duties: [],
+    required: [],
+    bonus: [],
+    loose: []
+  };
+
+  let section = "loose";
+
+  const lines = text
+    .replace(/\r/g, "")
+    .replace(/\*\*/g, "")
+    .replace(
+      /([；;。])\s*(岗位职责|任职要求|加分项|工作地点|岗位名称)\s*[:：]/g,
+      "$1\n$2："
+    )
+    .split(/\n/);
+
+  for (let line of lines) {
+    line = line.trim().replace(
+      /^(?:[-•*●]\s*|\d+[.、)）]\s*|[一二三四五六七八九十]+、)/,
+      ""
+    );
+
+    if (!line) continue;
+
+    const title = line.match(
+      /^(?:岗位名称|职位名称|招聘岗位|岗位|职位|Job Title)\s*[:：]\s*(.+)/i
+    );
+
+    if (title) {
+      data.title = title[1].trim();
+      section = "loose";
+      continue;
+    }
+
+    const city = line.match(
+      /^(?:工作地点|工作城市|办公地点|地点|Base|Location)\s*[:：]\s*(.+)/i
+    );
+
+    if (city) {
+      data.city = city[1].trim();
+      section = "loose";
+      continue;
+    }
+
+    const heading = line.match(
+      /^(岗位职责|工作职责|主要职责|工作内容|职责|任职要求|岗位要求|任职资格|任职条件|职位要求|加分项|优先条件|Responsibilities|Requirements|Qualifications)(?:\s*[:：]\s*(.*)|\s*)$/i
+    );
+
+    if (heading) {
+      if (/职责|工作内容|Responsibilities/i.test(heading[1])) {
+        section = "duties";
+      } else if (/加分项|优先条件/.test(heading[1])) {
+        section = "bonus";
+      } else {
+        section = "required";
+      }
+
+      line = heading[2] || "";
+
+      if (!line) continue;
+    }
+
+    if (
+      !data.title &&
+      line.length <= 35 &&
+      /经理|总监|主管|负责人|专员|工程师|分析师|店长|设计师|Manager|Director/i.test(line) &&
+      section === "loose"
+    ) {
+      data.title = line;
+      continue;
+    }
+
+    if (/^(福利待遇|薪资待遇|公司介绍|关于我们)/.test(line)) {
+      section = "loose";
+      continue;
+    }
+
+    const parts = line
+      .split(/[；;。]/)
+      .map(item => item.trim())
+      .filter(Boolean);
+
+    for (const part of parts) {
+      const preferred = /优先|加分|更佳|最好|preferred/i;
+
+      if (preferred.test(part)) {
+        const mixed = part.match(
+          /^(.+?)[，,]((?:有|具备|熟悉|拥有).+优先.*)$/
+        );
+
+        if (mixed && section === "required") {
+          data.required.push(mixed[1]);
+          data.bonus.push(mixed[2]);
+        } else {
+          data.bonus.push(part);
+        }
+
+        continue;
+      }
+
+      if (section !== "loose") {
+        data[section].push(part);
+        continue;
+      }
+
+      if (/^(负责|主导|制定|建立|搭建|推动|协同|带领|设计|管理|统筹)/.test(part)) {
+        data.duties.push(part);
+      } else if (
+        /熟悉|掌握|具备|经验|本科|硕士|学历|年以上/.test(part)
+      ) {
+        data.required.push(part);
+      } else {
+        data.loose.push(part);
+      }
+    }
+  }
+
+  data.duties = unique(data.duties);
+  data.required = unique(data.required);
+  data.bonus = unique(data.bonus);
+
+  return data;
+}
+
+function analyzeText(source, industry, base) {
+  const parsed = parseJD(source);
+
+  const related = roleLibrary
+    .filter(item => item.match.test(parsed.title))
+    .flatMap(item => item.roles);
+
+  const roles = unique([parsed.title, ...related]);
+
+  const skills = skillLibrary.filter(skill =>
+    source.toLowerCase().includes(skill.toLowerCase())
+  );
+
+  const mandatory = parsed.required.filter(item =>
+    !/不限|不要求|无需|无硬性/.test(item)
+  );
+
+  const industries = splitValues(industry);
+
+  function orGroup(items) {
+    const words = unique(items).map(word =>
+      '"' + word.replace(/["“”]/g, "") + '"'
+    );
+
+    return words.length > 1
+      ? "(" + words.join(" OR ") + ")"
+      : words[0] || "";
+  }
+
+  const searches = [];
+
+  const roleGroup = orGroup(roles.slice(0, 5));
+
+  const skillGroup = orGroup(
+    skills.filter(skill => !roles.includes(skill)).slice(0, 5)
+  );
+
+  if (roleGroup && skillGroup) {
+    searches.push({
+      label: "精准寻访",
+      text: roleGroup + " AND " + skillGroup
+    });
+  }
+
+  if (roleGroup) {
+    searches.push({
+      label: "岗位拓展",
+      text: orGroup(roles.slice(0, 8))
+    });
+  }
+
+  if (industries.length && (roleGroup || skillGroup)) {
+    searches.push({
+      label: "行业定向",
+      text: (roleGroup || skillGroup) +
+        " AND " + orGroup(industries)
+    });
+  }
+
+  if (skillGroup) {
+    searches.push({
+      label: "技能拓展",
+      text: skillGroup
+    });
+  }
+
+  const questions = parsed.duties.slice(0, 3).map(item =>
+    `请结合实际项目说明，你在“${item.slice(0, 75)}”方面具体承担了什么职责？结果如何？`
+  );
+
+  if (skills.length) {
+    questions.push(
+      `请举例说明你如何使用${skills.slice(0, 3).join("、")}解决业务问题。`
+    );
+  }
+
+  questions.push(
+    "请说明项目中的团队规模、个人负责范围和结果衡量方式。"
+  );
+
+  const issues = [];
+
+  if (!parsed.title) issues.push("需要确认岗位名称和岗位层级。");
+  if (!parsed.city) issues.push("需要确认工作地点。");
+  if (!industry) issues.push("可进一步确认目标行业。");
+  if (!base) issues.push("需要确认期望人选常驻城市。");
+
+  if (!parsed.duties.length) {
+    issues.push("需要补充日常工作职责和核心交付目标。");
+  }
+
+  if (!mandatory.length) {
+    issues.push("需要明确用于初筛的必备能力。");
+  }
+
+  if (/男性优先|女性优先|限男性|限女性|已婚已育|\d{2}岁以下/.test(source)) {
+    issues.push("请复核年龄、性别或婚育相关条件与岗位的关联。");
+  }
+
+  return {
+    source,
+    industry,
+    base,
+    title: parsed.title,
+    city: parsed.city,
+    duties: parsed.duties,
+    required: mandatory,
+    bonus: parsed.bonus,
+    roles,
+    skills,
+    searches,
+    questions,
+    issues,
+    companies: [],
+    screening: []
+  };
+}
+
+/* =========================
+   分析结果渲染
+========================= */
+
+function section(title, warning = false) {
+  const block = element(
+    "div",
+    "",
+    "result-section" + (warning ? " warning" : "")
+  );
+
+  block.append(element("h3", title));
+
+  $("result").append(block);
+
+  return block;
+}
+
+function addList(title, items, warning = false) {
+  if (!items?.length) return;
+
+  const block = section(title, warning);
+  const list = element("ul");
+
+  items.forEach(item => {
+    list.append(element("li", item));
+  });
+
+  block.append(list);
+}
+
+function addChips(title, items) {
+  if (!items?.length) return;
+
+  const block = section(title);
+  const container = element("div", "", "chips");
+
+  items.forEach(item => {
+    const chip = element("span", item, "chip");
+    container.append(chip);
+  });
+
+  block.append(container);
+}
+
+function renderReport() {
+  if (!report) return;
+
+  $("result").replaceChildren();
+  $("analysisEmpty").hidden = true;
+  $("resultTools").hidden = false;
+
+  $("analysisTitle").textContent =
+    (report.title || "岗位") +
+    (report.cloud ? " · AI 扩展完成" : " · 本地分析完成");
+
+  const profile = section("岗位画像");
+
+  const grid = element("div", "", "fact-grid");
+
+  const facts = [
+    ["岗位名称", report.title],
+    ["工作地点", report.city],
+    ["目标行业", report.industry],
+    ["期望人选 Base 地", report.base]
+  ];
+
+  facts.forEach(([name, value]) => {
+    const item = element("div", "", "fact");
+
+    item.append(
+      element("div", name, "fact-title"),
+      element("div", value || "待确认", "fact-value")
+    );
+
+    grid.append(item);
+  });
+
+  profile.append(grid);
+
+  addChips("可搜索岗位关键词", report.roles);
+  addChips("核心技能关键词", report.skills);
+
+  if (report.searches.length) {
+    const block = section("可复制的寻访搜索式");
+
+    report.searches.forEach(item => {
+      const box = element("div", "", "search-box");
+      const row = element("div", "", "row");
+
+      row.append(
+        element("strong", item.label),
+        makeButton("复制", () => copy(item.text))
+      );
+
+      box.append(
+        row,
+        element("div", item.text, "search-text")
+      );
+
+      block.append(box);
+    });
+  }
+
+  addList("核心工作职责", report.duties);
+  addList("必备条件", report.required);
+  addList("加分条件", report.bonus);
+
+  addList("AI 目标公司建议（待核实）", report.companies);
+  addList("面试初筛问题", report.questions);
+  addList("AI 补充筛选建议", report.screening);
+  addList("需要与业务方确认", report.issues, true);
+}
+
+function analyze() {
+  const jd = $("jd").value.trim();
+
+  if (!jd) {
+    toast("请先输入岗位 JD");
+    return false;
+  }
+
+  const start = performance.now();
+
+  report = analyzeText(
+    jd,
+    $("industry").value.trim(),
+    $("base").value.trim()
+  );
+
+  const elapsed = performance.now() - start;
+
+  renderReport();
+  save();
+
+  $("analysisStatus").textContent =
+    "本地解析耗时 " + elapsed.toFixed(1) + " ms";
+
+  return true;
+}
+
+function reportText() {
+  if (!report) return "";
+
+  const parts = [
+    "# " + (report.title || "岗位") + " · 寻访方案",
+    "工作地点：" + (report.city || "待确认"),
+    "目标行业：" + (report.industry || "待确认"),
+    "期望 Base 地：" + (report.base || "待确认")
+  ];
+
+  const groups = [
+    ["岗位关键词", report.roles],
+    ["技能关键词", report.skills],
+    ["搜索式", report.searches.map(s => s.label + "：" + s.text)],
+    ["工作职责", report.duties],
+    ["必备条件", report.required],
+    ["加分条件", report.bonus],
+    ["目标公司建议（待核实）", report.companies],
+    ["初筛问题", report.questions],
+    ["补充筛选点", report.screening],
+    ["待确认", report.issues]
+  ];
+
+  groups.forEach(([title, items]) => {
+    if (!items.length) return;
+
+    parts.push(
+      "## " + title + "\n" +
+      items.map(item => "- " + item).join("\n")
+    );
+  });
+
+  return parts.join("\n\n");
+}
+
+/* =========================
+   JD 本地生成
+========================= */
+
+function createDraft() {
+  const input = $("notes").value.trim();
+
+  if (!input) {
+    toast("请先填写业务想法");
+    return;
+  }
+
+  const data = parseJD(input);
+  const context = $("context").value.trim();
+
+  const title = $("jobTitle").value.trim()
+    || data.title
+    || "【待确认】";
+
+  const city = $("city").value.trim()
+    || data.city
+    || "【待确认】";
+
+  const objectives = data.loose.map(item =>
+    item.replace(/^(我们希望|希望这个人能够|希望能够)/, "")
+  );
+
+  const duties = data.duties;
+  const requirements = data.required;
+
+  function numbered(items, fallback) {
+    if (!items.length) return fallback;
+
+    return items.map((item, index) =>
+      `${index + 1}. ${item}`
+    ).join("\n");
+  }
+
+  const parts = [
+    "岗位名称：" + title,
+    "工作地点：" + city,
+
+    "岗位目标\n" +
+      (objectives.join("\n") ||
+       "【待确认】请补充岗位核心业务目标。"),
+
+    "岗位职责\n" +
+      numbered(
+        duties,
+        "【待确认】请补充具体职责和交付物。"
+      ),
+
+    "任职要求\n" +
+      numbered(
+        requirements,
+        "【待确认】请补充必要经验与能力。"
+      )
+  ];
+
+  if (data.bonus.length) {
+    parts.push(
+      "加分项\n" +
+      numbered(
+        data.bonus.map(item => item.replace(/^最好/, "")),
+        ""
+      )
+    );
+  }
+
+  if (context) {
+    parts.push("其他信息\n" + context);
+  }
+
+  workspace = "";
+
+  setDraft(parts.join("\n\n"), "本地初稿");
+
+  $("creationStatus").textContent = "初稿已生成";
+}
+
+/* =========================
+   版本管理
+========================= */
+
+function addVersion(text, label) {
+  const body = text.trim();
+
+  if (!body) return;
+
+  const latest = versions[versions.length - 1];
+
+  if (latest?.text === body) return;
+
+  versions.push({
+    no: (latest?.no || 0) + 1,
+    label,
+    text: body,
+    time: new Date().toLocaleString()
+  });
+
+  versions = versions.slice(-40);
+}
+
+function setDraft(text, label) {
+  if (!text?.trim()) return;
+
+  const previous = $("draft").value.trim();
+
+  if (
+    previous &&
+    !versions.some(item => item.text === previous)
+  ) {
+    addVersion(previous, "手工编辑留档");
+  }
+
+  $("draft").value = text.trim();
+
+  addVersion(text, label);
+  renderHistory();
+  checkDraft();
+  save();
+}
+
+function renderHistory() {
+  const history = $("history");
+
+  history.replaceChildren();
+
+  const current = [...versions].reverse().find(
+    item => item.text === $("draft").value.trim()
+  );
+
+  $("versionLabel").textContent = current
+    ? `V${current.no} · ${current.label}`
+    : $("draft").value.trim()
+      ? "正在编辑"
+      : "尚未生成";
+
+  [...versions].reverse().forEach(version => {
+    const button = makeButton(
+      `V${version.no} ${version.label}`,
+      () => {
+        if ($("draft").value.trim() === version.text) {
+          toast("当前已经是该版本");
+          return;
+        }
+
+        setDraft(
+          version.text,
+          "恢复自 V" + version.no
+        );
+
+        toast("已恢复历史版本");
+      }
+    );
+
+    button.title = version.time || "";
+
+    if (current?.no === version.no) {
+      button.classList.add("primary");
+    }
+
+    history.append(button);
+  });
+}
+
+function checkDraft() {
+  const text = $("draft").value;
+
+  if (!text.trim()) {
+    $("quality").textContent = "";
+    return;
+  }
+
+  const issues = [];
+
+  if (!/岗位名称|职位名称/.test(text)) {
+    issues.push("岗位名称");
+  }
+
+  if (!/工作地点|办公地点/.test(text)) {
+    issues.push("工作地点");
+  }
+
+  if (!/岗位职责|工作职责/.test(text)) {
+    issues.push("工作职责");
+  }
+
+  if (!/任职要求|任职资格/.test(text)) {
+    issues.push("任职条件");
+  }
+
+  if (/【待确认】/.test(text)) {
+    issues.push("待确认占位符");
+  }
+
+  $("quality").textContent = issues.length
+    ? "发布前请核对：" + issues.join("、")
+    : "基本字段齐全 · " + text.length + " 字符";
+}
+
+/* =========================
+   本地修改
+========================= */
+
+function refineLocal() {
+  const feedback = $("feedback").value.trim();
+  let text = $("draft").value.trim();
+
+  if (!text || !feedback) {
+    toast("请先填写草稿和修改意见");
+    return;
+  }
+
+  const original = text;
+  const unsupported = [];
+
+  const commands = feedback
+    .split(/[；;\n]/)
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  for (const command of commands) {
+    if (/去掉学历|删除学历|不要卡学历|取消学历/.test(command)) {
+      text = text.replace(
+        /(?:全日制)?(?:硕士|本科|大专|博士)(?:及以上|以上)?(?:学历|学位)?[，,、；;]?/g,
+        ""
+      );
+
+      continue;
+    }
+
+    const location = command.match(
+      /(?:把|将)?(?:工作)?地点(?:改为|改成|修改为|[:：])(.+)/
+    );
+
+    if (location) {
+      const city = location[1].trim();
+
+      if (/工作地点[:：]/.test(text)) {
+        text = text.replace(
+          /工作地点[:：].*/,
+          () => "工作地点：" + city
+        );
+      } else {
+        text = "工作地点：" + city + "\n" + text;
+      }
+
+      continue;
+    }
+
+    const addition = command.match(
+      /^(?:增加|补充|添加)(职责|岗位职责|要求|任职要求|加分项)[:：](.+)/
+    );
+
+    if (addition) {
+      const heading = /职责/.test(addition[1])
+        ? "岗位职责"
+        : addition[1] === "加分项"
+          ? "加分项"
+          : "任职要求";
+
+      const lines = text.split("\n");
+
+      const index = lines.findIndex(
+        line => line.trim().replace(/[：:]$/, "") === heading
+      );
+
+      if (index < 0) {
+        text += "\n\n" + heading + "\n1. " + addition[2];
+      } else {
+        let end = index + 1;
+        let number = 0;
+
+        while (
+          end < lines.length &&
+          lines[end].trim() &&
+          !/^(岗位职责|任职要求|加分项|其他信息)$/.test(lines[end])
+        ) {
+          number++;
+          end++;
+        }
+
+        lines.splice(end, 0, `${number + 1}. ${addition[2]}`);
+
+        text = lines.join("\n");
+      }
+
+      continue;
+    }
+
+    if (/^精简$|^精简语言$/.test(command)) {
+      text = text
+        .replace(/持续不断地/g, "持续")
+        .replace(/负责进行/g, "负责")
+        .replace(/对相关的/g, "对")
+        .replace(/\n{3,}/g, "\n\n");
+
+      continue;
+    }
+
+    unsupported.push(command);
+  }
+
+  if (text !== original) {
+    setDraft(text, "本地修改");
+  }
+
+  $("feedback").value = unsupported.join("\n");
+
+  save();
+
+  if (unsupported.length) {
+    toast("未识别的修改意见已保留，可使用 AI 改写");
+  } else {
+    toast(text === original ? "未发现需要修改的内容" : "修改已保存");
+  }
+}
+
+/* =========================
+   AI 接口
+========================= */
+
+function updateMode() {
+  $("modeStatus").textContent =
+    $("enableAI").checked ? "AI 已启用" : "本地模式";
+}
+
+async function invoke(action, payload, signal) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": API_KEY
+    },
+    body: JSON.stringify({
+      action,
+      ...payload
+    }),
+    signal
+  });
+
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok || !data || data.error) {
+    throw new Error(
+      data?.error || "AI 服务返回异常"
+    );
+  }
+
+  return data;
+}
+
+async function runAI(statusId, task) {
+  if (!$("enableAI").checked) {
+    $("settings").showModal();
+    return;
+  }
+
+  if (controller) {
+    toast("已有 AI 请求正在处理");
+    return;
+  }
+
+  controller = new AbortController();
+
+  const active = controller;
+
+  const timer = setTimeout(() => {
+    active.abort("timeout");
+  }, 60000);
+
+  $("cancel").hidden = false;
+  $(statusId).textContent = "AI 正在处理中…";
+
+  try {
+    const message = await task(active.signal);
+
+    if (!active.signal.aborted) {
+      $(statusId).textContent = message || "AI 处理完成";
+      save();
+    }
+  } catch (error) {
+    const message = active.signal.aborted
+      ? active.signal.reason === "timeout"
+        ? "请求超时，可继续使用本地功能"
+        : "请求已取消"
+      : error.message || "AI 请求失败";
+
+    $(statusId).textContent = message;
+    toast(message);
+  } finally {
+    clearTimeout(timer);
+    controller = null;
+    $("cancel").hidden = true;
+  }
+}
+
+function mergeAI(target, result) {
+  if (!result || typeof result !== "object") {
+    throw new Error("AI 返回内容无效");
+  }
+
+  const array = value => Array.isArray(value) ? value : [];
+
+  target.cloud = result;
+
+  target.roles = unique([
+    ...target.roles,
+    ...array(result.position_keywords)
+  ]);
+
+  const searches = array(result.search_combinations)
+    .filter(item => typeof item?.text === "string")
+    .map(item => ({
+      label: "AI · " + (item.label || "搜索式"),
+      text: item.text
+    }));
+
+  target.searches = [
+    ...new Map(
+      [...target.searches, ...searches]
+        .map(item => [item.text, item])
+    ).values()
+  ];
+
+  const priority = {
+    "优先寻访": 1,
+    "同业拓展": 2,
+    "跨业补充": 3
+  };
+
+  target.companies = unique(
+    array(result.company_evidence)
+      .filter(item => item?.company)
+      .sort((a, b) =>
+        (priority[a.relationship] || 4) -
+        (priority[b.relationship] || 4)
+      )
+      .map(item =>
+        [
+          item.relationship,
+          item.city,
+          item.company,
+          item.reason
+        ].filter(Boolean).join(" · ")
+      )
+  );
+
+  target.screening = unique(
+    array(result.screening_points)
+  );
+}
+
+function aiAnalyze() {
+  if (!analyze()) return;
+
+  const snapshot = report;
+
+  runAI("analysisStatus", async signal => {
+    const data = await invoke("analyze", {
+      jd: snapshot.source,
+      industry: snapshot.industry,
+      base: snapshot.base
+    }, signal);
+
+    if (
+      report !== snapshot ||
+      $("jd").value.trim() !== snapshot.source ||
+      $("industry").value.trim() !== snapshot.industry ||
+      $("base").value.trim() !== snapshot.base
+    ) {
+      return "输入已经更新，请重新分析";
+    }
+
+    mergeAI(snapshot, data.result);
+    renderReport();
+
+    return "AI 深度分析完成";
+  });
+}
+
+function businessPayload() {
+  const title = $("jobTitle").value.trim();
+  const city = $("city").value.trim();
+
+  return {
+    notes: [
+      title && "岗位名称：" + title,
+      $("notes").value.trim()
+    ].filter(Boolean).join("\n"),
+
+    context: [
+      city && "工作地点：" + city,
+      $("context").value.trim()
+    ].filter(Boolean).join("\n")
+  };
+}
+
+function saveAIResult(data, previous, label) {
+  const text = data.version?.jd_text;
+
+  if (typeof text !== "string" || !text.trim()) {
+    throw new Error("AI 未返回有效正文");
+  }
+
+  if ($("draft").value !== previous) {
+    addVersion(text, label);
+    renderHistory();
+
+    return "AI 结果已另存为新版本，当前编辑内容已保留";
+  }
+
+  setDraft(text, label);
+  return "AI 草稿已生成";
+}
+
+function aiCreate() {
+  if (!$("notes").value.trim()) {
+    toast("请先填写业务想法");
+    return;
+  }
+
+  const previous = $("draft").value;
+  const payload = businessPayload();
+
+  runAI("creationStatus", async signal => {
+    const data = await invoke(
+      "create_draft",
+      payload,
+      signal
+    );
+
+    if (JSON.stringify(payload) !== JSON.stringify(businessPayload())) {
+      return saveAIResult(data, null, "AI 初稿");
+    }
+
+    workspace = data.workspace_id || "";
+
+    return saveAIResult(data, previous, "AI 初稿");
+  });
+}
+
+function aiRefine() {
+  const previous = $("draft").value;
+  const feedback = $("feedback").value.trim();
+
+  if (!previous.trim() || !feedback) {
+    toast("请先填写草稿和修改意见");
+    return;
+  }
+
+  const payload = businessPayload();
+
+  runAI("creationStatus", async signal => {
+    if (!workspace) {
+      const created = await invoke("create_draft", {
+        notes: payload.notes || previous,
+        context: payload.context
+      }, signal);
+
+      workspace = created.workspace_id;
+
+      if (!workspace) {
+        throw new Error("AI 工作区创建失败");
+      }
+    }
+
+    const data = await invoke("refine_draft", {
+      workspace_id: workspace,
+      current_text: previous,
+      feedback,
+      ...payload
+    }, signal);
+
+    const message = saveAIResult(
+      data,
+      previous,
+      "AI 修改"
+    );
+
+    if ($("feedback").value.trim() === feedback) {
+      $("feedback").value = "";
+    }
+
+    return message;
+  });
+}
+
+/* =========================
+   旧版工作区恢复
+========================= */
+
+$("loadWorkspace").onclick = () => {
+  if (!$("enableAI").checked) {
+    toast("请先启用 AI 服务");
+    return;
+  }
+
+  const id = $("workspaceId").value.trim();
+
+  if (!id) {
+    toast("请输入旧版工作区 ID");
+    return;
+  }
+
+  $("settings").close();
+
+  switchPage("creation");
+
+  const previous = $("draft").value;
+
+  runAI("creationStatus", async signal => {
+    const data = await invoke("load_workspace", {
+      workspace_id: id
+    }, signal);
+
+    const oldVersions = Array.isArray(data.versions)
+      ? data.versions.filter(item =>
+          typeof item.jd_text === "string"
+        )
+      : [];
+
+    if (!oldVersions.length) {
+      throw new Error("旧版工作区没有可恢复的草稿");
+    }
+
+    workspace = id;
+
+    addVersion($("draft").value, "恢复前留档");
+
+    oldVersions.forEach(version => {
+      addVersion(
+        version.jd_text,
+        "旧版 V" + version.version_no
+      );
+    });
+
+    if ($("draft").value === previous) {
+      $("draft").value =
+        oldVersions[oldVersions.length - 1].jd_text;
+    }
+
+    if (!$("notes").value.trim()) {
+      $("notes").value = data.workspace?.business_notes || "";
+    }
+
+    if (!$("context").value.trim()) {
+      $("context").value = data.workspace?.business_context || "";
+    }
+
+    renderHistory();
+    checkDraft();
+
+    return `已读取 ${oldVersions.length} 条旧版草稿`;
+  });
+};
+
+/* =========================
+   按钮事件
+========================= */
+
+function fillJD() {
+  if (
+    $("jd").value.trim() &&
+    !confirm("是否使用示例替换当前 JD？")
+  ) {
+    return false;
+  }
+
+  $("jd").value = exampleJD;
+  $("industry").value = "连锁餐饮、零售、酒店";
+  $("base").value = "上海、杭州";
+
+  updateCount();
+  save();
+
+  return true;
+}
+
+$("loadJD").onclick = fillJD;
+
+$("tryExample").onclick = () => {
+  if (fillJD()) analyze();
+};
+
+$("loadNotes").onclick = () => {
+  if (
+    $("notes").value.trim() &&
+    !confirm("是否替换当前业务想法？")
+  ) return;
+
+  $("jobTitle").value = "高级会员运营负责人";
+  $("city").value = "上海";
+  $("notes").value = exampleNotes;
+  $("context").value = "团队规模约6人，负责会员运营业务。";
+
+  save();
+};
+
+$("analyze").onclick = analyze;
+$("aiAnalyze").onclick = aiAnalyze;
+
+$("create").onclick = createDraft;
+$("aiCreate").onclick = aiCreate;
+
+$("refine").onclick = refineLocal;
+$("aiRefine").onclick = aiRefine;
+
+$("copyAll").onclick = () => copy(reportText());
+
+$("copyDraft").onclick = () =>
+  copy($("draft").value.trim());
+
+$("exportAnalysis").onclick = () =>
+  download(
+    reportText(),
+    "岗位寻访方案.md",
+    "text/markdown"
+  );
+
+$("exportDraft").onclick = () =>
+  download(
+    $("draft").value.trim(),
+    "岗位说明书.txt"
+  );
+
+$("saveVersion").onclick = () => {
+  if (!$("draft").value.trim()) {
+    toast("请先填写草稿");
+    return;
+  }
+
+  addVersion($("draft").value, "手工保存");
+
+  renderHistory();
+  save();
+  toast("版本已保存");
+};
+
+$("toDraft").onclick = () => {
+  if (!report) return;
+
+  if (
+    $("notes").value.trim() &&
+    !confirm("是否将当前分析的 JD 导入生成页面？")
+  ) return;
+
+  $("jobTitle").value = report.title;
+  $("city").value = report.city;
+  $("notes").value = report.source;
+
+  switchPage("creation");
+  save();
+};
+
+$("openSettings").onclick = () => {
+  $("settings").showModal();
+};
+
+$("closeSettings").onclick = () => {
+  $("settings").close();
+};
+
+$("enableAI").onchange = () => {
+  updateMode();
+  save();
+};
+
+$("cancel").onclick = () => {
+  controller?.abort("cancel");
+};
+
+/* =========================
+   备份与导入
+========================= */
+
+$("exportBackup").onclick = () => {
+  const state = collectState();
+
+  delete state.workspace;
+  delete state.ai;
+
+  download(
+    JSON.stringify({
+      format: "hdl-jd-backup-v3",
+      data: state
+    }, null, 2),
+    "JD研创台备份.json",
+    "application/json"
+  );
+};
+
+$("importBackup").onclick = () => {
+  $("backupFile").click();
+};
+
+$("backupFile").onchange = async event => {
+  const file = event.target.files[0];
+
+  event.target.value = "";
+
+  if (!file) return;
+
+  try {
+    if (file.size > 6000000) {
+      throw new Error("备份文件过大");
+    }
+
+    const backup = JSON.parse(await file.text());
+
+    if (
+      backup.format !== "hdl-jd-backup-v3" ||
+      !backup.data?.inputs
+    ) {
+      throw new Error("备份格式不正确");
+    }
+
+    if (controller) {
+      throw new Error("请先取消正在运行的 AI 请求");
+    }
+
+    if (!confirm("导入备份将覆盖当前工作内容，是否继续？")) {
+      return;
+    }
+
+    restore(backup.data, true);
+    save();
+
+    toast("备份导入成功");
+  } catch (error) {
+    toast(error.message || "备份读取失败");
+  }
+};
+
+/* =========================
+   页面初始化
+========================= */
+
+try {
+  const stored = localStorage.getItem(STORAGE_KEY);
+
+  if (stored) {
+    restore(JSON.parse(stored));
+  }
+
+  $("workspaceId").value =
+    localStorage.getItem("jd_creation_workspace_id") || "";
+} catch {
+  $("saveStatus").textContent =
+    "本地存储不可用，请使用导出备份功能";
+}
+
+updateCount();
+updateMode();
+renderHistory();
+checkDraft();
+
+</script>
+</body>
+</html>
